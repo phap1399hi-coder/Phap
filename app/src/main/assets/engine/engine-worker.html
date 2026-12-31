@@ -3,19 +3,98 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Engine Worker</title>
   <style>
-    body { margin: 0; padding: 10px; font-family: sans-serif; background: #111; color: #eee; font-size: 13px; }
-    .ok { color: #4ade80; font-weight: 700; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background: transparent;
+      font-family: sans-serif;
+      overflow: hidden;
+    }
+    .wrap {
+      padding: 6px;
+    }
+    #toggleBtn {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.22);
+      background: #141820;
+      color: #4ade80;
+      font-weight: 700;
+      font-size: 13px;
+    }
+    #menu {
+      display: none;
+      margin-top: 8px;
+      width: 185px;
+      border-radius: 14px;
+      background: rgba(17, 20, 28, 0.96);
+      border: 1px solid rgba(255,255,255,0.16);
+      color: #f1f5f9;
+      padding: 10px;
+      box-sizing: border-box;
+    }
+    #menu.open {
+      display: block;
+    }
+    .title {
+      font-size: 12px;
+      font-weight: 700;
+      color: #4ade80;
+      margin-bottom: 8px;
+    }
+    .item {
+      width: 100%;
+      text-align: left;
+      background: #1f2633;
+      color: #e2e8f0;
+      border: 0;
+      border-radius: 8px;
+      padding: 8px 10px;
+      margin-bottom: 6px;
+      font-size: 12px;
+    }
+    .item:last-child {
+      margin-bottom: 0;
+    }
+    #out {
+      margin-top: 6px;
+      font-size: 11px;
+      color: #94a3b8;
+    }
   </style>
 </head>
 <body>
-  <div class="ok">Engine worker OK</div>
-  <div id="status">Waiting for bridge...</div>
+  <div class="wrap">
+    <button id="toggleBtn" type="button">MENU</button>
+    <div id="menu">
+      <div class="title">DUCKCHESS MENU</div>
+      <button class="item" type="button" onclick="pick('Engine: Ready')">Kiem tra engine</button>
+      <button class="item" type="button" onclick="pick('Depth: 12')">Do sau 12</button>
+      <button class="item" type="button" onclick="pick('Menu: An')">Thu gon</button>
+    </div>
+  </div>
   <script>
-    window.addEventListener("message", (e) => {
-      document.getElementById("status").textContent = String(e.data || "ping");
+    const btn = document.getElementById("toggleBtn");
+    const menu = document.getElementById("menu");
+    let out = document.createElement("div");
+    out.id = "out";
+    out.textContent = "San sang";
+    menu.appendChild(out);
+
+    btn.addEventListener("click", () => {
+      menu.classList.toggle("open");
     });
+
+    function pick(text) {
+      out.textContent = text;
+      if (text === "Menu: An") {
+        menu.classList.remove("open");
+      }
+    }
   </script>
 </body>
 </html>
