@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Engine Worker</title>
+  <style>
+    body { margin: 0; padding: 10px; font-family: sans-serif; background: #111; color: #eee; font-size: 13px; }
+    .ok { color: #4ade80; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="ok">Engine worker OK</div>
+  <div id="status">Waiting for bridge...</div>
+  <script>
+    window.addEventListener("message", (e) => {
+      document.getElementById("status").textContent = String(e.data || "ping");
+    });
+  </script>
+</body>
+</html>
